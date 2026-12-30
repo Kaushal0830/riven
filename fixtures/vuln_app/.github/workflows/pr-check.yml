@@ -1,0 +1,15 @@
+name: Vulnerable PR Workflow
+
+on:
+  pull_request_target:
+    types: [opened, synchronize]
+
+jobs:
+  greet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Echo PR title unsafely
+        run: echo "Reviewing PR: ${{ github.event.pull_request.title }}"
